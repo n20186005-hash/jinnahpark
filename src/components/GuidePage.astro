@@ -1,0 +1,179 @@
+---
+import BidiText from './BidiText.astro';
+import { pageHref, sectionHref, getSection, siteFacts, type GuidePage } from '../data/guide-pages';
+import { getPageEnrichment } from '../data/guide-enrichment';
+
+interface Props {
+  page: GuidePage;
+  related: GuidePage[];
+}
+
+const { page, related } = Astro.props;
+const section = getSection(page.section);
+const enrichment = getPageEnrichment(page);
+---
+<header class="border-b border-green-950/10 bg-[#fffdf8]/95">
+  <div class="shell py-4">
+    <nav class="flex flex-wrap items-center gap-2 text-sm font-bold text-green-900/75" aria-label="Breadcrumb">
+      <a href="/">جناح پارک</a>
+      <span>/</span>
+      <a href={sectionHref(page.section)}>{section.title}</a>
+      <span>/</span>
+      <span>{page.heading}</span>
+    </nav>
+  </div>
+</header>
+
+<section class="bg-green-950 text-white">
+  <div class="shell py-16 md:py-20">
+    <p class="font-bold text-green-100">{section.eyebrow}</p>
+    <h1 class="mt-4 max-w-4xl text-4xl font-black leading-relaxed md:text-6xl">{page.heading}</h1>
+    <p class="prose-urdu mt-6 max-w-3xl text-lg text-green-50"><BidiText text={page.lead} /></p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={siteFacts.maps}>نقشے میں مقام</a>
+      <a class="btn btn-map" href={sectionHref(page.section)}>اسی حصے کے باقی صفحات</a>
+      <a class="btn btn-soft" href="/">مرکزی گائیڈ</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="shell py-12">
+    <div class="grid gap-4 md:grid-cols-3">
+      {page.summary.map(item => (
+        <article class="card p-6 prose-urdu">
+          <p><BidiText text={item} /></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell py-10">
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+      <article class="card p-6 prose-urdu">
+        <p class="eyebrow">یہ صفحہ</p>
+        <h2 class="section-title mt-2">یہ صفحہ سب سے زیادہ کس کے کام آتا ہے</h2>
+        <ul class="mt-5 space-y-3">
+          {enrichment.bestFor.map(item => (
+            <li><BidiText text={item} /></li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card p-6 prose-urdu">
+        <p class="eyebrow">احتیاط</p>
+        <h2 class="section-title mt-2">کب یہ صفحہ کافی نہیں ہوتا</h2>
+        <ul class="mt-5 space-y-3">
+          {enrichment.avoidWhen.map(item => (
+            <li><BidiText text={item} /></li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell py-10">
+    <p class="eyebrow">{section.eyebrow}</p>
+    <h2 class="section-title mt-2">کیا سمجھنا سب سے ضروری ہے</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {page.highlights.map(block => (
+        <article class="card p-6 prose-urdu">
+          <h3 class="font-black">{block.title}</h3>
+          <p class="mt-3"><BidiText text={block.body} /></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-green-50 py-12">
+    <div class="shell">
+      <div class="grid gap-6 lg:grid-cols-[1fr_.95fr]">
+        <article class="card p-6 prose-urdu">
+          <p class="eyebrow">استعمال کی ترتیب</p>
+          <h2 class="section-title mt-2">اس صفحے کو استعمال کرنے کی سادہ ترتیب</h2>
+          <ol class="mt-5 space-y-3 list-decimal pr-5">
+            {enrichment.samplePlan.map(step => (
+              <li><BidiText text={step} /></li>
+            ))}
+          </ol>
+        </article>
+
+        <article class="card p-6 prose-urdu">
+          <p class="eyebrow">اگلا قدم</p>
+          <h2 class="section-title mt-2">اگلا بہترین صفحہ کون سا ہے</h2>
+          <p class="mt-4"><BidiText text={enrichment.pairingNote} /></p>
+          {related[0] && <a class="btn btn-soft mt-5" href={pageHref(related[0])}>{related[0].heading}</a>}
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-green-50 py-12">
+    <div class="shell">
+      <p class="eyebrow">عملی تیاری</p>
+      <h2 class="section-title mt-2">روانگی سے پہلے کیا طے کریں</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {page.checklist.map(block => (
+          <article class="card p-6 prose-urdu">
+            <h3 class="font-black">{block.title}</h3>
+            <p class="mt-3"><BidiText text={block.body} /></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {page.faqs.length > 0 && (
+    <section class="shell py-12">
+      <h2 class="section-title">اکثر پوچھے جانے والے سوالات</h2>
+      <div class="mt-8 space-y-4">
+        {page.faqs.map(([question, answer]) => (
+          <details class="card p-6">
+            <summary class="cursor-pointer font-black"><BidiText text={question} /></summary>
+            <p class="prose-urdu mt-4"><BidiText text={answer} /></p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="shell py-12">
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+      <article class="card p-6 prose-urdu">
+        <h2 class="section-title">اصل ذرائع</h2>
+        <p class="mt-4">یہ صفحہ عوامی اور تاریخ وار ذرائع کی بنیاد پر مرتب کیا گیا ہے۔ تازہ انتظامی اصول، قیمتیں اور آن سائٹ دستیابی روانگی سے پہلے دوبارہ دیکھنا بہتر ہے۔</p>
+        <ul class="mt-5 space-y-3">
+          {page.sources.map(source => (
+            <li><a class="underline" href={source.href}>{source.label}</a></li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card p-6 prose-urdu">
+        <h2 class="section-title">فوری یاد دہانی</h2>
+        <ul class="mt-5 space-y-3">
+          <li>Google Maps کی معلومات کو تاریخ وار اشارہ سمجھیں، مستقل وعدہ نہیں۔</li>
+          <li>پارک، سینما، کھانا اور پارکنگ کے اخراجات الگ ہو سکتے ہیں۔</li>
+          <li>اگر بچے، بزرگ یا کم چلنے والے ساتھ ہوں تو راستہ اور وقفہ پہلے سوچیں۔</li>
+          <li><a class="underline" href={siteFacts.weather}>موسم</a> خراب ہو تو پلان مختصر یا تبدیل کرنا بہتر رہتا ہے۔</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="shell py-12">
+      <h2 class="section-title">مزید متعلقہ صفحات</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {related.map(item => (
+          <article class="card p-6 prose-urdu">
+            <p class="eyebrow">{getSection(item.section).eyebrow}</p>
+            <h3 class="mt-2 text-xl font-black">{item.heading}</h3>
+            <p class="mt-3"><BidiText text={item.description} /></p>
+            <a class="btn btn-soft mt-5" href={pageHref(item)}>یہ صفحہ کھولیں</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</main>

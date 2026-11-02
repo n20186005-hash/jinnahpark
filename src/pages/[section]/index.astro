@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHub from '../../components/SectionHub.astro';
+import { sections, getPagesBySection, sectionHref, siteFacts, type SectionMeta } from '../../data/guide-pages';
+
+export function getStaticPaths() {
+  return sections.map(section => ({
+    params: { section: section.slug },
+    props: { section }
+  }));
+}
+
+const section = Astro.props.section as SectionMeta;
+const pages = getPagesBySection(section.slug);
+const path = sectionHref(section.slug);
+const origin = Astro.site?.origin ?? siteFacts.origin;
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Jinnah Park Rawalpindi', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: section.title, item: `${origin}${path}` }
+  ]
+};
+const collectionPage = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${origin}${path}#collection`,
+  url: `${origin}${path}`,
+  name: section.title,
+  description: section.description,
+  inLanguage: 'ur-PK'
+};
+---
+<BaseLayout title={section.title} description={section.description} path={path}>
+  {[collectionPage, breadcrumb].map(obj => <script is:inline type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  <SectionHub section={section} pages={pages} />
+</BaseLayout>

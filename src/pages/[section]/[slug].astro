@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import { guidePages, getRelatedPages, getSection, pageHref, siteFacts, type GuidePage as GuidePageType } from '../../data/guide-pages';
+
+export function getStaticPaths() {
+  return guidePages.map(page => ({
+    params: { section: page.section, slug: page.slug },
+    props: { page }
+  }));
+}
+
+const page = Astro.props.page as GuidePageType;
+const related = getRelatedPages(page);
+const section = getSection(page.section);
+const path = pageHref(page);
+const origin = Astro.site?.origin ?? siteFacts.origin;
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Jinnah Park Rawalpindi', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: section.title, item: `${origin}/${page.section}/` },
+    { '@type': 'ListItem', position: 3, name: page.heading, item: `${origin}${path}` }
+  ]
+};
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${origin}${path}#webpage`,
+  url: `${origin}${path}`,
+  name: page.title,
+  description: page.description,
+  isPartOf: { '@type': 'WebSite', '@id': `${origin}/#website` },
+  inLanguage: 'ur-PK',
+  about: { '@type': 'TouristAttraction', name: 'Jinnah Park', url: `${origin}/` }
+};
+---
+<BaseLayout title={page.title} description={page.description} path={path}>
+  {[webPage, breadcrumb].map(obj => <script is:inline type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  <GuidePage page={page} related={related} />
+</BaseLayout>

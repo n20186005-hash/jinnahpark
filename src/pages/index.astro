@@ -6,8 +6,8 @@ import { getPagesBySection, getPage, pageHref, sections, sectionHref, type Guide
 const featuredNearby = ['rawat-fort', 'raja-bazaar', 'taxila-museum', 'sirkap', 'jaulian', 'faisal-mosque']
   .map(slug => getPage('nearby', slug))
   .filter((page): page is GuidePage => Boolean(page));
-const title='Jinnah Park Rawalpindi (جناح پارک) | Timings, Entry Fees & Visitor Guide';
-const description='Jinnah Park Rawalpindi visitor guide in Urdu: exact location and map, separate park and Cinepax timings, dated Google Maps summary, weather, and family visit planning.';
+const title='جناح پارک راولپنڈی | اوقات، داخلہ اور سیر کی رہنمائی';
+const description='جناح پارک راولپنڈی کا پتہ اور نقشہ، پارک اور سنیما کے الگ اوقات، گوگل نقشے کی تاریخ وار درجہ بندی، موسم اور خاندانی سیر کی تیاری۔';
 const origin=Astro.site?.origin ?? 'https://jinnahpark.com';
 const maps='https://maps.app.goo.gl/dXD85cQCFkmbErrWA';
 const cinema='https://web.cinepax.com/pages/cinemas.html';

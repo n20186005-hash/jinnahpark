@@ -1,3 +1,4 @@
+import { nearbyEditorial } from './nearby-editorial';
 import type { GuidePage } from './guide-pages';
 import imageData from './nearby-images.json';
 
@@ -44,6 +45,19 @@ const entries: PlaceEntry[] = [
 ];
 
 const original = new Set(['ayub-national-park', 'pakistan-army-museum', 'liaquat-bagh']);
+const mapRegions: Record<string, string> = {
+  [rawalpindi]: 'Rawalpindi, Punjab',
+  [islamabad]: 'Islamabad Capital Territory',
+  [taxila]: 'Taxila, Punjab',
+  'خان پور، ہری پور': 'Khanpur, Haripur, Khyber Pakhtunkhwa',
+  'حسن ابدال': 'Hasan Abdal, Attock, Punjab',
+  'مری': 'Murree, Punjab'
+};
+const mapDistricts: Record<string, string> = {
+  jaulian: 'Haripur, Khyber Pakhtunkhwa',
+  'rawat-fort': 'Rawat, Rawalpindi, Punjab',
+  'mankiala-stupa': 'Mankiala, Rawalpindi, Punjab'
+};
 const maps = (name: string, city: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${city}, Pakistan`)}`;
 const images: Record<string, { path: string; source: string }> = imageData;
 const heritageMuseum = 'https://lokvirsa.org.pk/museums/national-heritage-museum/';
@@ -53,7 +67,26 @@ const visitDetails: Partial<Record<string, { hours?: string; admission?: string;
   'lok-virsa': { hours: 'روزانہ ۱۰ صبح تا ۷ شام', admission: 'مقامی بالغ ۲۰۰، طلبہ ۱۰۰، غیر ملکی ۲۰۰۰ پاکستانی روپے؛ سات سال سے کم عمر بچوں کا داخلہ مفت۔', address: 'گارڈن ایونیو، شکر پڑیاں، اسلام آباد', source: heritageMuseum }
 };
 const parksAuthority: [string, string] = ['شعبہ پارکس، کیپیٹل ڈویلپمنٹ اتھارٹی', 'https://cda.gov.pk/environmentalProtectionCell'];
-const authorities: Record<string, [string, string]> = {
+type Authority = [name: string, source: string, responsibility?: string];
+const taxilaPunjab: Authority = ['محکمہ آثار قدیمہ پنجاب', 'https://whc.unesco.org/en/list/139/', 'آثار کے تحفظ اور انتظام'];
+const taxilaKP: Authority = ['محکمہ آثار قدیمہ خیبر پختونخوا', 'https://whc.unesco.org/en/list/139/', 'آثار کے تحفظ اور انتظام'];
+const margalla: Authority = ['اسلام آباد وائلڈ لائف مینجمنٹ بورڈ', 'https://environment.gov.pk/SiteImage/Misc/files/publications/YB%202018-19.pdf#page=136', 'نیشنل پارک کے تحفظ'];
+const authorities: Partial<Record<string, Authority>> = {
+  'rawat-fort': ['وفاقی محکمہ آثار قدیمہ اور عجائب گھر', 'https://pid.gov.pk/site/press_detail/24313', 'قلعے کے تحفظ و بحالی کے منصوبے'],
+  'rawal-lake': ['محکمہ آبپاشی پنجاب', 'https://senate.gov.pk/uploads/documents/questions/1752552826_791.pdf#page=3', 'راول ڈیم کے انتظام'],
+  'rawalpindi-railway-station': ['پاکستان ریلویز', 'https://www.pakrail.gov.pk/', 'ریلوے اسٹیشن کے انتظام'],
+  'golra-railway-museum': ['پاکستان ریلویز', 'https://pid.gov.pk/site/press_detail/8237', 'ریلوے ورثے کی نمائش'],
+  'taxila-museum': ['محکمہ سیاحت، آثار قدیمہ اور عجائب گھر پنجاب', 'https://taxilamuseum.punjab.gov.pk/', 'عجائب گھر اور مجموعے کی دیکھ بھال'],
+  sirkap: taxilaPunjab,
+  'mohra-moradu': taxilaPunjab,
+  dharmarajika: taxilaPunjab,
+  jaulian: taxilaKP,
+  bhamala: taxilaKP,
+  'khanpur-dam': ['واپڈا', 'https://wapda.gov.pk/wp-content/uploads/2025/12/Annual-Report-2022-23_compressed-latest.pdf#page=55', 'ڈیم کے آپریشن اور دیکھ بھال'],
+  'margalla-trail-3': margalla,
+  'margalla-trail-5': margalla,
+  'gurdwara-panja-sahib': ['متروکہ وقف املاک بورڈ', 'https://etpb.gov.pk/2026/07/28/', 'گردوارے کے تحفظ اور بحالی'],
+
   'ayub-national-park': ['آرمی ہیریٹیج فاؤنڈیشن', 'https://www.dawn.com/news/1506547'],
   'pakistan-army-museum': ['پاکستان آرمی میوزیم', 'https://pakarmymuseumrwp.com/'],
   'lok-virsa': ['لوک ورثہ', heritageMuseum],
@@ -65,8 +98,9 @@ const authorities: Record<string, [string, string]> = {
   'shakarparian': parksAuthority
 };
 const places = new Map(entries.map(([slug, name, heading, city, intro, access, photo]) => [slug, {
-  slug, name, heading, city, intro, access, photo, map: maps(name, city),
+  slug, name, heading, city, intro, access, photo, map: maps(name, mapDistricts[slug] ?? mapRegions[city] ?? city),
   image: images[slug],
+  editorial: nearbyEditorial[slug],
   visitor: visitDetails[slug],
   management: authorities[slug]
 }]));
@@ -85,6 +119,7 @@ export const nearbyGuides: GuidePage[] = [...places.values()].filter(place => !o
   highlights: [{ title: 'جگہ کی پہچان', body: place.intro }],
   checklist: [{ title: 'آمد اور واپسی', body: place.access }],
   faqs: [
+    ...(place.editorial ? [[place.editorial[3], place.editorial[4]] as [string, string]] : []),
     ['صحیح داخلی مقام کیسے ڈھونڈوں؟', place.access],
     ['دورے میں کس حصے پر وقت دوں؟', place.intro],
     ['تصویر کے لیے کہاں رکوں؟', place.photo],

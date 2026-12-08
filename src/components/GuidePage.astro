@@ -54,7 +54,7 @@ const enrichment = getPageEnrichment(page);
     </div>
   </section>
 
-  <section class="shell py-10">
+  {!place?.editorial && <section class="shell py-10">
     <div class="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
       <article class="card p-6 prose-urdu">
         <p class="eyebrow">یہ صفحہ</p>
@@ -76,7 +76,7 @@ const enrichment = getPageEnrichment(page);
         </ul>
       </article>
     </div>
-  </section>
+  </section>}
 
   <section class="shell py-10">
     <p class="eyebrow">{section.eyebrow}</p>
@@ -91,7 +91,7 @@ const enrichment = getPageEnrichment(page);
     </div>
   </section>
 
-  <section class="bg-green-50 py-12">
+  {!place?.editorial && <section class="bg-green-50 py-12">
     <div class="shell">
       <div class="grid gap-6 lg:grid-cols-[1fr_.95fr]">
         <article class="card p-6 prose-urdu">
@@ -112,7 +112,7 @@ const enrichment = getPageEnrichment(page);
         </article>
       </div>
     </div>
-  </section>
+  </section>}
 
   <section class="bg-green-50 py-12">
     <div class="shell">

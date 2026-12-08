@@ -6,6 +6,14 @@ interface Props { place: NonNullable<ReturnType<typeof getNearbyPlace>>; page: G
 const { place, page } = Astro.props;
 ---
 <section class="shell py-12" aria-labelledby="nearby-info">
+  {place.editorial && <article class="card mb-8 p-6 prose-urdu">
+    <h2 class="section-title">{page.heading} کا تعارف</h2>
+    {place.management && <p class="mt-4">
+      <a class="underline" href={place.management[1]}>{place.management[0]}</a>
+      {' '}{place.management[2] ?? 'مقام کے انتظام اور دیکھ بھال'} کا ذمہ دار ادارہ ہے۔
+    </p>}
+    <p class="mt-4">{place.editorial[0]}</p>
+  </article>}
   <div class="grid gap-6 lg:grid-cols-2">
     <article class="card p-6 prose-urdu">
       <h2 id="nearby-info" class="section-title">سیاحتی معلومات</h2>
@@ -26,4 +34,18 @@ const { place, page } = Astro.props;
       <figcaption class="credit mt-3"><a href={place.image.source}>اصل تصویر اور عکاس</a></figcaption>
     </figure>}
   </div>
+  {place.editorial && <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <article class="card p-6 prose-urdu">
+      <h2 class="section-title">دیکھنے کی خاص باتیں</h2>
+      <p class="mt-4">{place.editorial[1]}</p>
+      <h3 class="mt-5 font-black">تصویر کا زاویہ</h3>
+      <p class="mt-2">{place.photo}</p>
+    </article>
+    <article class="card p-6 prose-urdu">
+      <h2 class="section-title">پیدل سیر کی ترتیب</h2>
+      <ol class="mt-4 list-decimal space-y-2 pr-5">
+        {place.editorial[2].split(' → ').map(step => <li>{step}</li>)}
+      </ol>
+    </article>
+  </div>}
 </section>

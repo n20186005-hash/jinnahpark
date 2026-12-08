@@ -1,3 +1,4 @@
+import { taxilaRoute, taxilaStops } from './taxila-route';
 import { getSection, pageKey, type GuidePage, type SectionKey } from './guide-pages';
 
 export interface PageEnrichment {
@@ -362,7 +363,7 @@ const startHereKeys: Record<SectionKey, string[]> = {
   visit: ['visit/location-and-map', 'visit/timings', 'visit/best-time'],
   activities: ['activities/kids', 'activities/cinepax', 'activities/evening-visit'],
   food: ['food/budget-meals', 'food/after-cinema', 'food/family-dining'],
-  itineraries: ['itineraries/one-hour', 'itineraries/half-day-family', 'itineraries/park-cinema-dinner'],
+  itineraries: [`itineraries/${taxilaRoute.slug}`, 'itineraries/one-hour', 'itineraries/half-day-family', 'itineraries/park-cinema-dinner'],
   history: ['history/old-rawalpindi-jail', 'history/jinnah-park-timeline', 'history/unity-tower'],
   nearby: ['nearby/pakistan-army-museum', 'nearby/ayub-national-park', 'nearby/liaquat-bagh'],
   compare: ['compare/jinnah-vs-fatima-jinnah', 'compare/jinnah-vs-ayub']
@@ -370,6 +371,14 @@ const startHereKeys: Record<SectionKey, string[]> = {
 
 export function getPageEnrichment(page: GuidePage): PageEnrichment {
   const key = pageKey(page);
+  if (page.section === taxilaRoute.section && page.slug === taxilaRoute.slug) {
+    return {
+      bestFor: ['گندھارا کے نوادرات، قدیم شہر اور بدھ خانقاہ کو ایک صبح میں سمجھنے کے لیے۔'],
+      avoidWhen: ['چڑھائی دشوار ہو تو جولیاں کے بجائے عجائب گھر اور سرکپ رکھیں۔'],
+      samplePlan: taxilaStops.map(stop => `${stop.name} میں ${stop.time} رکھیں۔ ${stop.tip}`),
+      pairingNote: 'دروازے، مقام کا نقشہ اور مزید سیاحتی معلومات کے لیے متعلقہ مقام کا صفحہ کھولیں۔'
+    };
+  }
   const base = sectionDefaults[page.section];
   const override = overrides[key];
 

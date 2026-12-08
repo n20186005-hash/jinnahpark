@@ -1,3 +1,4 @@
+import { taxilaRoute } from './taxila-route';
 import { nearbyGuides } from "./nearby-places";
 
 export type SectionKey =
@@ -1978,7 +1979,14 @@ export const guidePages: GuidePage[] = [
   }
 ];
 
-guidePages.push(...nearbyGuides);
+guidePages.push(...nearbyGuides, taxilaRoute);
+for (const page of nearbyGuides) {
+  const key = `nearby/${page.slug}`;
+  if (taxilaRoute.related.includes(key)) {
+    page.related = [`itineraries/${taxilaRoute.slug}`, ...taxilaRoute.related.filter(stop => stop !== key),
+      ...page.related.filter(link => !taxilaRoute.related.includes(link))];
+  }
+}
 
 const sectionMap = new Map(sections.map(section => [section.slug, section]));
 const pageMap = new Map(guidePages.map(page => [`${page.section}/${page.slug}`, page]));

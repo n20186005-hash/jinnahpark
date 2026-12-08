@@ -1,4 +1,5 @@
 ---
+import { taxilaRoute, taxilaRouteMap } from '../data/taxila-route';
 import NearbyFacts from './NearbyFacts.astro';
 import { getNearbyPlace } from '../data/nearby-places';
 import BidiText from './BidiText.astro';
@@ -13,6 +14,7 @@ interface Props {
 const { page, related } = Astro.props;
 const section = getSection(page.section);
 const place = getNearbyPlace(page);
+const isTaxilaRoute = page.section === taxilaRoute.section && page.slug === taxilaRoute.slug;
 const enrichment = getPageEnrichment(page);
 ---
 <header class="border-b border-green-950/10 bg-[#fffdf8]/95">
@@ -33,7 +35,7 @@ const enrichment = getPageEnrichment(page);
     <h1 class="mt-4 max-w-4xl text-4xl font-black leading-relaxed md:text-6xl">{page.heading}</h1>
     <p class="prose-urdu mt-6 max-w-3xl text-lg text-green-50"><BidiText text={page.lead} /></p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href={place?.map ?? siteFacts.maps}>نقشے میں مقام</a>
+      <a class="btn btn-primary" href={isTaxilaRoute ? taxilaRouteMap : place?.map ?? siteFacts.maps}>{isTaxilaRoute ? "تینوں مقامات کا راستہ" : "نقشے میں مقام"}</a>
       <a class="btn btn-map" href={sectionHref(page.section)}>اسی حصے کے باقی صفحات</a>
       <a class="btn btn-soft" href="/">مرکزی گائیڈ</a>
     </div>

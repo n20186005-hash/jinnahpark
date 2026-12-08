@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { taxilaRoute } from '../../data/taxila-route';
 import { getNearbyPlace } from '../../data/nearby-places';
 import GuidePage from '../../components/GuidePage.astro';
 import { guidePages, getRelatedPages, getSection, pageHref, siteFacts, type GuidePage as GuidePageType } from '../../data/guide-pages';
@@ -37,7 +38,15 @@ const webPage = {
   description: page.description,
   isPartOf: { '@type': 'WebSite', '@id': `${origin}/#website` },
   inLanguage: 'ur-PK',
-  about: { '@type': 'TouristAttraction', name: place?.name ?? 'Jinnah Park', url: place ? `${origin}${path}` : `${origin}/`,
+  about: page.section === taxilaRoute.section && page.slug === taxilaRoute.slug ? {
+    '@type': 'TouristTrip', name: page.heading,
+    itinerary: {
+      '@type': 'ItemList',
+      itemListElement: related.map((stop, index) => ({
+        '@type': 'ListItem', position: index + 1, name: stop.heading, url: `${origin}${pageHref(stop)}`
+      }))
+    }
+  } : { '@type': 'TouristAttraction', name: place?.name ?? 'Jinnah Park', url: place ? `${origin}${path}` : `${origin}/`,
     ...(place && { hasMap: place.map, address: place.city, ...(place.image && { image: `${origin}${place.image.path}` }) }) }
 };
 ---

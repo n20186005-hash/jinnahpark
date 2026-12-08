@@ -16,6 +16,8 @@ const section = getSection(page.section);
 const place = getNearbyPlace(page);
 const isTaxilaRoute = page.section === taxilaRoute.section && page.slug === taxilaRoute.slug;
 const enrichment = getPageEnrichment(page);
+const faqs = place ? [...page.faqs, [place.planning[4], place.planning[5]]] : page.faqs;
+
 ---
 <header class="border-b border-green-950/10 bg-[#fffdf8]/95">
   <div class="shell py-4">
@@ -34,6 +36,11 @@ const enrichment = getPageEnrichment(page);
     <p class="font-bold text-green-100">{section.eyebrow}</p>
     <h1 class="mt-4 max-w-4xl text-4xl font-black leading-relaxed md:text-6xl">{page.heading}</h1>
     <p class="prose-urdu mt-6 max-w-3xl text-lg text-green-50"><BidiText text={page.lead} /></p>
+    {place && <div class="mt-5 flex flex-wrap gap-5 text-green-50">
+      <span>{place.planning[0]} · {place.planning[2]}</span>
+      {place.visitor?.hours && <span>{place.visitor.hours}</span>}
+      <a class="underline" href={place.map}>درجہ بندی اور جائزے</a>
+    </div>}
     <div class="mt-8 flex flex-wrap gap-3">
       <a class="btn btn-primary" href={isTaxilaRoute ? taxilaRouteMap : place?.map ?? siteFacts.maps}>{isTaxilaRoute ? "تینوں مقامات کا راستہ" : "نقشے میں مقام"}</a>
       <a class="btn btn-map" href={sectionHref(page.section)}>اسی حصے کے باقی صفحات</a>
@@ -129,11 +136,11 @@ const enrichment = getPageEnrichment(page);
     </div>
   </section>
 
-  {page.faqs.length > 0 && (
+  {faqs.length > 0 && (
     <section class="shell py-12">
       <h2 class="section-title">اکثر پوچھے جانے والے سوالات</h2>
       <div class="mt-8 space-y-4">
-        {page.faqs.map(([question, answer]) => (
+        {faqs.map(([question, answer]) => (
           <details class="card p-6">
             <summary class="cursor-pointer font-black"><BidiText text={question} /></summary>
             <p class="prose-urdu mt-4"><BidiText text={answer} /></p>

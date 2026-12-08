@@ -1,3 +1,4 @@
+import { nearbyPlanning } from './nearby-planning';
 import { nearbyEditorial } from './nearby-editorial';
 import type { GuidePage } from './guide-pages';
 import imageData from './nearby-images.json';
@@ -59,10 +60,14 @@ const mapDistricts: Record<string, string> = {
   'mankiala-stupa': 'Mankiala, Rawalpindi, Punjab'
 };
 const maps = (name: string, city: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${city}, Pakistan`)}`;
-const images: Record<string, { path: string; source: string }> = imageData;
+const images: Record<string, { path: string; source: string; credit?: string }> = imageData;
 const heritageMuseum = 'https://lokvirsa.org.pk/museums/national-heritage-museum/';
 const visitDetails: Partial<Record<string, { hours?: string; admission?: string; address: string; source: string }>> = {
-  'taxila-museum': { admission: 'مقامی بالغ ۲۰، بچے ۱۰ اور غیر ملکی مہمان ۵۰۰ پاکستانی روپے۔', address: 'ٹیکسلا، ضلع راولپنڈی', source: 'https://taxilamuseum.punjab.gov.pk/' },
+  'national-art-gallery': { hours: 'گیلریاں پیر تا ہفتہ؛ اتوار بند۔ نمائش کا وقت پروگرام میں دیکھیں۔', address: 'پاکستان نیشنل کونسل آف دی آرٹس، ایف ۵/۱، اسلام آباد', source: 'https://pnca.org.pk/NAG.html' },
+  'pakistan-army-museum': { hours: 'عجائب گھر کے رابطہ صفحے پر درج اوقات ۰۹:۰۰ تا ۱۶:۰۰۔', address: 'افتخار جنجوعہ روڈ، صدر چھاؤنی، راولپنڈی', source: 'https://pakarmymuseumrwp.com/contact/' },
+  'ayub-national-park': { address: 'جی ٹی روڈ، راولپنڈی', source: 'https://ayubpark.com/contact/' },
+  'pakistan-monument': { hours: 'ساتھ والا عجائب گھر منگل تا اتوار، صبح ۱۰ تا شام ۷۔', admission: 'عجائب گھر: مقامی بالغ ۲۰۰، طلبہ ۱۰۰، غیر ملکی ۲۰۰۰ پاکستانی روپے؛ سات سال سے کم عمر بچوں کا داخلہ مفت۔', address: 'گارڈن ایونیو، شکر پڑیاں، اسلام آباد', source: 'https://lokvirsa.org.pk/museums/pakistan-monument-museum/' },
+  'taxila-museum': { hours: 'ہفتہ تا جمعرات، صبح ۹ تا شام ۴۔', admission: 'مقامی بالغ ۲۰، بچے ۱۰ اور غیر ملکی مہمان ۵۰۰ پاکستانی روپے۔', address: 'ٹیکسلا، ضلع راولپنڈی', source: 'https://taxilamuseum.punjab.gov.pk/' },
   'natural-history-museum': { hours: 'روزانہ ۹ صبح تا ۵ شام؛ جمعہ ۱۲:۳۰ تا ۲ بجے نماز کا وقفہ۔', address: 'گارڈن ایونیو، شکر پڑیاں، اسلام آباد', source: 'https://www.pmnh.gov.pk/timings/' },
   'lok-virsa': { hours: 'روزانہ ۱۰ صبح تا ۷ شام', admission: 'مقامی بالغ ۲۰۰، طلبہ ۱۰۰، غیر ملکی ۲۰۰۰ پاکستانی روپے؛ سات سال سے کم عمر بچوں کا داخلہ مفت۔', address: 'گارڈن ایونیو، شکر پڑیاں، اسلام آباد', source: heritageMuseum }
 };
@@ -87,6 +92,7 @@ const authorities: Partial<Record<string, Authority>> = {
   'margalla-trail-5': margalla,
   'gurdwara-panja-sahib': ['متروکہ وقف املاک بورڈ', 'https://etpb.gov.pk/2026/07/28/', 'گردوارے کے تحفظ اور بحالی'],
 
+  'liaquat-bagh': ['پارکس اینڈ ہارٹیکلچر اتھارٹی، راولپنڈی', 'https://www.dawn.com/news/1973499/liaquat-bagh-loses-historic-glory-amid-encroachments', 'باغ کی بحالی کی منصوبہ بندی'],
   'ayub-national-park': ['آرمی ہیریٹیج فاؤنڈیشن', 'https://www.dawn.com/news/1506547'],
   'pakistan-army-museum': ['پاکستان آرمی میوزیم', 'https://pakarmymuseumrwp.com/'],
   'lok-virsa': ['لوک ورثہ', heritageMuseum],
@@ -100,6 +106,7 @@ const authorities: Partial<Record<string, Authority>> = {
 const places = new Map(entries.map(([slug, name, heading, city, intro, access, photo]) => [slug, {
   slug, name, heading, city, intro, access, photo, map: maps(name, mapDistricts[slug] ?? mapRegions[city] ?? city),
   image: images[slug],
+  planning: nearbyPlanning[slug],
   editorial: nearbyEditorial[slug],
   visitor: visitDetails[slug],
   management: authorities[slug]

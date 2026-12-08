@@ -130,5 +130,10 @@
   "ayub-national-park": {
     "path": "/images/nearby/ayub-national-park.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Ayub_national_park_garden.jpg"
+  },
+  "liaquat-bagh": {
+    "path": "/images/nearby/liaquat-bagh.jpg",
+    "source": "https://www.dawn.com/news/1973499/liaquat-bagh-loses-historic-glory-amid-encroachments",
+    "credit": "لیاقت باغ کا پرانا چنار — محمد عاصم، ڈان، فروری ۲۰۲۶"
   }
 }

@@ -18,15 +18,18 @@ const mapsReviewCount='28,804';
 const faq=[
  ['جناح پارک کہاں ہے؟','پتہ: Mushtaq Baig Shaheed Road، Chaklala Cantt.، راولپنڈی 46000، پنجاب، پاکستان۔ نقشے پر شہر اور مقام دونوں دیکھیں؛ اسلام آباد کا Fatima Jinnah Park ایک الگ مقام ہے۔'],
  ['کیا پارک کے اوقات اور Cinepax کے شوز ایک جیسے ہیں؟',`${mapsCheckedDate} کی Google Maps فہرست میں پارک کے اوقات روزانہ ${mapsHours}، یعنی آدھی رات تک تھے، نہ کہ 24 گھنٹے۔ یہ تیسرے فریق کی اطلاع ہے؛ سینما، کھانا، آخری داخلہ اور دوسری سرگرمیاں الگ اوقات رکھ سکتی ہیں۔ موقع کی تازہ ہدایات کی تصدیق کریں۔`],
- ['داخلہ، پارکنگ اور سینما کی فیس کیا ہے؟','ان اخراجات کو الگ سمجھیں۔ پارک میں داخلے یا پارکنگ کی موجودہ فیس یہاں تصدیق شدہ نہیں؛ سینما کے ٹکٹ منتخب شو اور نشست کے مطابق آپریٹر سے دیکھیں۔ کوئی پرانا مفت داخلے کا دعویٰ یا سینما ٹکٹ پارک کے تمام اخراجات کا ثبوت نہیں۔'],
+ ['داخلہ، پارکنگ اور سینما کی فیس کیا ہے؟','پارک کی داخلہ اور پارکنگ فیس متعلقہ گیٹ یا کاؤنٹر سے الگ معلوم کریں۔ سینما کے لیے منتخب شو اور نشست کی قیمت آپریٹر کی فہرست سے دیکھیں۔'],
  ['Cinepax جناح پارک کا رابطہ کہاں ملے گا؟','Cinepax کی اپنی سرکاری ڈائریکٹری میں Jinnah Park، Kechari Road، Rawalpindi درج ہے۔ اسی ڈائریکٹری سے فون اور شوز دیکھیں؛ سینما کا فون پارک انتظامیہ کا عمومی رابطہ نہیں ہے۔'],
- ['کیا بچوں یا محدود نقل و حرکت والے افراد کے ساتھ جا سکتے ہیں؟','راستے، سیڑھیاں، قابل استعمال بیت الخلا، بیٹھنے کی جگہ اور موجودہ داخلی راستہ پہلے معلوم کریں۔ اس گائیڈ میں بلاسیڑھی رسائی، مخصوص پارکنگ یا ہر سہولت کی دستیابی کی تصدیق نہیں کی گئی۔'],
+ ['کیا بچوں یا محدود نقل و حرکت والے افراد کے ساتھ جا سکتے ہیں؟','بچوں اور محدود نقل و حرکت والے افراد کے لیے آمد سے پہلے قریب کا گیٹ، سیڑھی کے بغیر راستہ، قابل استعمال بیت الخلا، بیٹھنے کی جگہ اور پارکنگ معلوم کریں۔'],
  ['کتنا وقت رکھیں؟','ابتدائی منصوبہ بندی کے لیے سیر اور وقفوں کا وقت رکھیں؛ اگر سینما کا شو شامل ہو تو اس کا دورانیہ، داخلے کی قطار اور واپسی کا وقت الگ شامل کریں۔ موسم اور اپنے ساتھیوں کی رفتار کے مطابق منصوبہ بدلیں۔']
 ];
 const englishFaq=[
- ['Is this Jinnah Park in Rawalpindi?','Yes. This guide covers Jinnah Park, Rawalpindi, Punjab, Pakistan, rather than Fatima Jinnah Park in Islamabad. Check the linked place pin before travelling.'],
- ['Does a cinema ticket include park entry or parking?',`Do not assume so. Confirm park admission and parking separately; Cinepax tickets concern a selected show and seat. Current park charges are not independently confirmed here. Maps listed daily ${mapsHours} on ${mapsCheckedDate}; this is a dated third-party listing, not 24-hour opening or a guarantee for every service.`],
- ['How can I contact Cinepax Jinnah Park?','Use Cinepax’s own cinema directory for its Jinnah Park, Kechari Road, Rawalpindi listing. A cinema contact is not a verified general park-management number.']
+ ['Where is Jinnah Park?', 'Mushtaq Baig Shaheed Road, Chaklala Cantt., Rawalpindi 46000, Punjab, Pakistan. Check the city on the map. Fatima Jinnah Park in Islamabad is a separate park.'],
+ ['Do park opening hours match Cinepax showtimes?', 'The Google Maps listing on 2 November 2026 showed daily opening from 06:00 to midnight. Cinema shows, food outlets, last entry and activities can follow separate schedules. Check current gate information before visiting.'],
+ ['What are the entry, parking and cinema charges?', 'Ask at the relevant gate or counter for park entry and parking fees. Check the Cinepax listing for the price of your selected show and seat.'],
+ ['How can I contact Cinepax Jinnah Park?', 'Use the Cinepax directory listing for Jinnah Park, Kechari Road, Rawalpindi, for its phone number and showtimes. For park enquiries, use the relevant park contact.'],
+ ['What should families and visitors with limited mobility check?', 'Before travelling, check the nearest gate, step-free routes, accessible toilets, places to sit and parking.'],
+ ['How much time should I allow?', 'Allow time for the walk and breaks. If you are seeing a film, add time for the screening, the entry queue and the trip home. Adjust the plan for the weather and your group’s pace.']
 ];
 const attraction={'@context':'https://schema.org','@type':['TouristAttraction','Park'],'@id':origin+'/#attraction',name:'Jinnah Park',alternateName:['جناح پارک','Jinnah Park Rawalpindi'],url:origin+'/',description,address:{'@type':'PostalAddress',streetAddress:'Mushtaq Baig Shaheed Road, Chaklala Cantt.',addressLocality:'Rawalpindi',postalCode:'46000',addressRegion:'Punjab',addressCountry:'PK'},geo:{'@type':'GeoCoordinates',latitude:33.5799287,longitude:73.0698898},hasMap:maps,image:[origin+'/images/jinnah-park-hero.jpg']};
 const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:[...faq,...englishFaq].map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};

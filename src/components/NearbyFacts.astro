@@ -1,51 +1,99 @@
 ---
-import { getNearbyPlace } from '../data/nearby-places';
+import type { getNearbyPlace } from '../data/nearby-places';
 import type { GuidePage } from '../data/guide-pages';
+import BidiText from './BidiText.astro';
 
 interface Props { place: NonNullable<ReturnType<typeof getNearbyPlace>>; page: GuidePage }
 const { place, page } = Astro.props;
+const { editorial, planning, image, management, visitor } = place;
+const [kind, locality, duration, advice] = planning;
+const address = visitor?.address ?? locality;
+const stay = place.slug === 'ayub-national-park'
+  ? 'پارک کے اندر قیام کے لیے جنگل بیرکس دیکھیں؛ صبح کی روانگی کے لیے اپنے دروازے کی سمت پہلے طے کریں۔'
+  : ['patriata', 'kashmir-point'].includes(place.slug)
+    ? 'مری میں قیام کریں اگر اگلی صبح پہاڑی سیر رکھنی ہے۔ پتریاٹہ اور کشمیر پوائنٹ کی سواری الگ طے کریں۔'
+    : ['bhamala', 'khanpur-dam'].includes(place.slug)
+      ? 'صبح پانی یا آثار کی سیر کے لیے خان پور میں قیام دیکھیں۔ رات کی واپسی ہو تو گاڑی پہلے طے کریں۔'
+      : place.city === 'اسلام آباد'
+        ? 'اسلام آباد میں اسی جانب قیام چنیں جس طرف اگلے دن کی منزل ہو۔ مارگلہ اور شکر پڑیاں کے لیے واپسی کا پن الگ محفوظ کریں۔'
+        : 'راولپنڈی یا اسلام آباد میں قیام رکھ کر یہاں دن کی سیر کریں۔ ٹیکسلا کی صبح کی سیر کے لیے سواری پہلے طے کریں۔';
 ---
-<section class="shell py-12" aria-labelledby="nearby-info">
-  {place.editorial && <article class="card mb-8 p-6 prose-urdu">
-    <h2 class="section-title">{page.heading} کا تعارف</h2>
-    {place.management && <p class="mt-4">
-      <a class="underline" href={place.management[1]}>{place.management[0]}</a>
-      {' '}{place.management[2] ?? 'مقام کے انتظام اور دیکھ بھال'} کا ذمہ دار ادارہ ہے۔
+<section class="shell py-12 prose-urdu" aria-labelledby="nearby-about">
+  <article class="card p-6">
+    <h2 id="nearby-about" class="section-title">{page.heading} کا تعارف</h2>
+    {management && <p class="mt-4">
+      <a class="underline" href={management[1]}>{management[0]}</a>
+      {' '}{management[2] ?? 'مقام کے انتظام اور دیکھ بھال'} کا ذمہ دار ادارہ ہے۔
     </p>}
-    <p class="mt-4">{place.editorial[0]}</p>
-  </article>}
-  <div class="grid gap-6 lg:grid-cols-2">
-    <article class="card p-6 prose-urdu">
-      <h2 id="nearby-info" class="section-title">سیاحتی معلومات</h2>
-      <dl class="mt-5 space-y-4">
-        <div><dt class="font-black">مقام</dt><dd>{place.visitor?.address ?? place.city}</dd></div>
-        {place.management && <div><dt class="font-black">انتظام</dt><dd><a class="underline" href={place.management[1]}>{place.management[0]}</a></dd></div>}
-        {place.visitor?.hours && <div><dt class="font-black">کھلنے کے اوقات</dt><dd>{place.visitor.hours}</dd></div>}
-        {place.visitor?.admission && <div><dt class="font-black">داخلہ</dt><dd>{place.visitor.admission}</dd></div>}
-        {place.visitor && <div><a class="underline" href={place.visitor.source}>اوقات اور داخلے کا سرکاری صفحہ</a></div>}
-        <div><dt class="font-black">آمدورفت</dt><dd>{place.access}</dd></div>
-        <div><dt class="font-black">تصویر کا مقام</dt><dd>{place.photo}</dd></div>
-        <div><dt class="font-black">سیاحوں کے جائزے</dt><dd><a class="underline" href={place.map}>گوگل نقشے پر درجہ بندی اور جائزے دیکھیں</a></dd></div>
-      </dl>
-      <a class="btn btn-primary mt-6" href={place.map}>مقام اور راستہ کھولیں</a>
+    <p class="mt-4">{editorial?.[0] ?? place.intro}</p>
+  </article>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <article class="card p-6">
+      <h2 class="section-title">سیر کی تیاری</h2>
+      <p class="mt-4">{advice}</p>
+      <h3 class="mt-5 font-black">نمایاں منظر</h3>
+      <p class="mt-2">{editorial?.[1] ?? place.intro}</p>
     </article>
-    {place.image && <figure>
-      <img class="max-h-[460px] w-full rounded-2xl object-cover" src={place.image.path} alt={page.heading} loading="lazy" decoding="async" />
-      <figcaption class="credit mt-3"><a href={place.image.source}>اصل تصویر اور عکاس</a></figcaption>
+    {image && <figure>
+      <img class="max-h-[460px] w-full rounded-2xl object-cover" src={image.path} alt={page.heading} loading="lazy" decoding="async" />
+      <figcaption class="credit mt-3"><a href={image.source}>{image.credit ?? 'اصل تصویر اور عکاس'}</a></figcaption>
     </figure>}
   </div>
-  {place.editorial && <div class="mt-8 grid gap-6 lg:grid-cols-2">
-    <article class="card p-6 prose-urdu">
-      <h2 class="section-title">دیکھنے کی خاص باتیں</h2>
-      <p class="mt-4">{place.editorial[1]}</p>
+  <article class="card mt-8 p-6">
+    <h2 class="section-title">بنیادی معلومات</h2>
+    <table class="mt-4 w-full text-right">
+      <tbody class="divide-y divide-green-950/10">
+        <tr><th class="p-2" scope="row">نام</th><td class="p-2">{page.heading} <bdi lang="en">{place.name}</bdi></td></tr>
+        <tr><th class="p-2" scope="row">قسم</th><td class="p-2">{kind}</td></tr>
+        <tr><th class="p-2" scope="row">پتہ</th><td class="p-2">{address}</td></tr>
+        <tr><th class="p-2" scope="row">تجویز کردہ قیام</th><td class="p-2">{duration}</td></tr>
+        {management && <tr><th class="p-2" scope="row">متعلقہ ادارہ</th><td class="p-2"><a class="underline" href={management[1]}>{management[0]}</a></td></tr>}
+      </tbody>
+    </table>
+  </article>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <article class="card p-6">
+      <h2 class="section-title">کھلنے کے اوقات</h2>
+      <p class="mt-4">{visitor?.hours ?? 'روانگی سے پہلے اپنے دورے کے دن کا شیڈول دیکھیں۔'}</p>
+      <a class="mt-3 inline-block underline" href={visitor?.source ?? place.map}>اوقات اور رابطے کی تفصیل</a>
+    </article>
+    <article class="card p-6">
+      <h2 class="section-title">ٹکٹ اور اخراجات</h2>
+      <p class="mt-4">{visitor?.admission ?? 'داخلے اور منتخب سرگرمی کا خرچ الگ دیکھیں۔'}</p>
+      <a class="mt-3 inline-block underline" href={visitor?.source ?? place.map}>داخلے اور بکنگ کی تفصیل</a>
+    </article>
+  </div>
+  <article class="card mt-8 p-6">
+    <h2 class="section-title">آمدورفت</h2>
+    <p class="mt-4">{place.access}</p>
+  </article>
+  <article class="card mt-8 p-6">
+    <h2 class="section-title">تاریخ، ساخت اور تجربہ</h2>
+    <p class="mt-4">{editorial?.[0] ?? place.intro}</p>
+    <p class="mt-3">{editorial?.[1] ?? place.intro}</p>
+    <p class="mt-3">{editorial?.[4]}</p>
+    <h3 class="mt-6 font-black">پیدل سیر کی ترتیب</h3>
+    <ol class="mt-3 list-decimal space-y-2 pr-5">
+      {(editorial?.[2] ?? place.access).split(' → ').map(step => <li>{step}</li>)}
+    </ol>
+  </article>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <article class="card p-6">
+      <h2 class="section-title">دورے کے دوران</h2>
+      <p class="mt-4">{planning[5]}</p>
       <h3 class="mt-5 font-black">تصویر کا زاویہ</h3>
       <p class="mt-2">{place.photo}</p>
     </article>
-    <article class="card p-6 prose-urdu">
-      <h2 class="section-title">پیدل سیر کی ترتیب</h2>
-      <ol class="mt-4 list-decimal space-y-2 pr-5">
-        {place.editorial[2].split(' → ').map(step => <li>{step}</li>)}
-      </ol>
+    <article class="card p-6">
+      <h2 class="section-title">رات کا قیام</h2>
+      <p class="mt-4"><BidiText text={stay} /></p>
+      <h3 class="mt-5 font-black">سیاحوں کے جائزے</h3>
+      <a class="mt-2 inline-block underline" href={place.map}>گوگل نقشے پر درجہ بندی اور تازہ جائزے</a>
     </article>
-  </div>}
+  </div>
+  <article class="card mt-8 p-6">
+    <h2 class="section-title">پتہ اور راستہ</h2>
+    <p class="mt-4">{address}</p>
+    <a class="btn btn-primary mt-5" href={place.map}>مقام اور راستہ کھولیں</a>
+  </article>
 </section>

@@ -1,3 +1,4 @@
+import ratingData from './nearby-ratings.json';
 import { nearbyPlanning } from './nearby-planning';
 import { nearbyEditorial } from './nearby-editorial';
 import type { GuidePage } from './guide-pages';
@@ -103,8 +104,25 @@ const authorities: Partial<Record<string, Authority>> = {
   'lake-view-park': parksAuthority,
   'shakarparian': parksAuthority
 };
+interface RatingSnapshot {
+  score: number;
+  count: number;
+  source: string;
+  provider: string;
+  map?: string;
+}
+const ratings: Partial<Record<string, RatingSnapshot>> = ratingData.places;
+export const nearbyRatingsChecked = ratingData.checked;
+const placeMapNames: Record<string, string> = {
+  'bari-imam': 'Shrine Of Hazrat Bari Imam Sarkar, Nurpur Shahan',
+  'liaquat-bagh': 'Liaquat Bagh Park, Murree Road',
+  'pakistan-army-museum': 'Army Museum, Iftikhar Janjua Road, Saddar',
+  'dharmarajika': 'Dharmarajika Stupa And Monastery',
+  'bhamala': 'Bhamala Stupa, Pambala',
+};
 const places = new Map(entries.map(([slug, name, heading, city, intro, access, photo]) => [slug, {
-  slug, name, heading, city, intro, access, photo, map: maps(name, mapDistricts[slug] ?? mapRegions[city] ?? city),
+  slug, name, heading, city, intro, access, photo, map: ratings[slug]?.map ?? maps(placeMapNames[slug] ?? name, mapDistricts[slug] ?? mapRegions[city] ?? city),
+  rating: ratings[slug],
   image: images[slug],
   planning: nearbyPlanning[slug],
   editorial: nearbyEditorial[slug],

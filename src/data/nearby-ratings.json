@@ -1,0 +1,135 @@
+{
+  "checked": "2026-12-08",
+  "places": {
+    "faisal-mosque": {
+      "score": 4.7,
+      "count": 74714,
+      "source": "https://dotryvisit.com/islamabad/p/shah-faisal-mosque-islamabad-65l6",
+      "map": "https://www.google.com/maps/place/Shah+Faisal+Mosque+Islamabad/data=!4m7!3m6!1s0x38dfbefce01e6917:0x3e66e0de3e2598c0!8m2!3d33.730288!4d73.0369511!16zL20vMDI0OHk1!19sChIJF2ke4Py-3zgRwJglPt7gZj4",
+      "provider": "Do Try Visit"
+    },
+    "pakistan-monument": {
+      "score": 4.6,
+      "count": 21754,
+      "source": "https://dotryvisit.com/islamabad/p/pakistan-monument-1i09",
+      "map": "https://www.google.com/maps/place/Pakistan+Monument/data=!4m7!3m6!1s0x38dfbfe8eb6fcb0d:0x8b69f5187f009ac1!8m2!3d33.6933346!4d73.0682284!16s%2Fm%2F02rb63p!19sChIJDctv6-i_3zgRwZoAfxj1aYs",
+      "provider": "Do Try Visit"
+    },
+    "lok-virsa": {
+      "score": 4.6,
+      "count": 15615,
+      "source": "https://dotryvisit.com/islamabad/p/lok-virsa-heritage-museum-1j1c",
+      "map": "https://www.google.com/maps/place/Lok+Virsa+Heritage+Museum/data=!4m7!3m6!1s0x38dfbfe4f6af321b:0xc48c4b4b2b94f121!8m2!3d33.6884661!4d73.0726757!16s%2Fm%2F0283dm6!19sChIJGzKv9uS_3zgRIfGUK0tLjMQ",
+      "provider": "Do Try Visit"
+    },
+    "natural-history-museum": {
+      "score": 4.5,
+      "count": 5012,
+      "source": "https://dotryvisit.com/islamabad/p/pakistan-museum-of-natural-history-6a83",
+      "map": "https://www.google.com/maps/place/Pakistan+Museum+of+Natural+History/data=!4m7!3m6!1s0x38dfbfa17c956c1d:0xbb89b6774dcff1f3!8m2!3d33.6865027!4d73.0765335!16s%2Fm%2F04n5fps!19sChIJHWyVfKG_3zgR8_HPTXe2ibs",
+      "provider": "Do Try Visit"
+    },
+    "shakarparian": {
+      "score": 4.5,
+      "count": 45587,
+      "source": "https://dotryvisit.com/islamabad/p/shakarparian-national-park-1u34",
+      "map": "https://www.google.com/maps/place/Shakarparian+National+Park/data=!4m7!3m6!1s0x38dfc00721e44139:0xc76180e59480ec37!8m2!3d33.6899848!4d73.0936709!16s%2Fm%2F0rfh0yq!19sChIJOUHkIQfA3zgRN-yAlOWAYcc",
+      "provider": "Do Try Visit"
+    },
+    "rose-and-jasmine-garden": {
+      "score": 4.5,
+      "count": 2105,
+      "source": "https://dotryvisit.com/islamabad/p/rose-and-jasmine-garden-1aye",
+      "map": "https://www.google.com/maps/place/Rose+And+Jasmine+Garden/data=!4m7!3m6!1s0x38dfc00aaa6f5339:0x61b64b9e90bc03f1!8m2!3d33.7015154!4d73.0884271!16s%2Fg%2F11ggs2191x!19sChIJOVNvqgrA3zgR8QO8kJ5LtmE",
+      "provider": "Do Try Visit"
+    },
+    "lake-view-park": {
+      "score": 4.5,
+      "count": 15005,
+      "source": "https://dotryvisit.com/islamabad/p/lake-view-park-1q0t",
+      "map": "https://www.google.com/maps/place/Lake+View+Park/data=!4m7!3m6!1s0x38dfc03578501d3b:0xba40953cc50baef4!8m2!3d33.711785!4d73.1319963!16s%2Fm%2F0h1c4rw!19sChIJOx1QeDXA3zgR9K4LxTyVQLo",
+      "provider": "Do Try Visit"
+    },
+    "fatima-jinnah-park": {
+      "score": 4.6,
+      "count": 31145,
+      "source": "https://dotryvisit.com/islamabad/p/fatima-jinnah-park-f-9-park-qcf8",
+      "map": "https://www.google.com/maps/place/Fatima+Jinnah+Park+%28F-9+Park%29/data=!4m7!3m6!1s0x38dfbe414e0b240b:0xa7af0147d7b95ce6!8m2!3d33.7016326!4d73.0228111!16s%2Fm%2F02z0yv4!19sChIJCyQLTkG-3zgR5ly510cBr6c",
+      "provider": "Do Try Visit"
+    },
+    "daman-e-koh": {
+      "score": 4.6,
+      "count": 28137,
+      "source": "https://dotryvisit.com/islamabad/p/daman-e-koh-u7f3",
+      "map": "https://www.google.com/maps/place/Daman-e-Koh/data=!4m7!3m6!1s0x38dfbf16d96fc917:0xf73e570c5d7bf4ae!8m2!3d33.7383641!4d73.0564696!16zL20vMGZjbTNy!19sChIJF8lv2Ra_3zgRrvR7XQxXPvc",
+      "provider": "Do Try Visit"
+    },
+    "shah-allah-ditta": {
+      "score": 4.4,
+      "count": 3603,
+      "source": "https://dotryvisit.com/islamabad/p/shah-allah-ditta-caves-1px1",
+      "map": "https://www.google.com/maps/place/Shah+Allah+Ditta+Caves/data=!4m7!3m6!1s0x38dfbcc721ed667f:0xa3dc9afd1a8a19a5!8m2!3d33.7220572!4d72.9151352!16s%2Fg%2F11f13qhvnk!19sChIJf2btIce83zgRpRmKGv2a3KM",
+      "provider": "Do Try Visit"
+    },
+    "rawat-fort": {
+      "score": 4.3,
+      "count": 4734,
+      "source": "https://www.instahop.com/hops/rawat-fort/",
+      "provider": "InstaHop"
+    },
+    "taxila-museum": {
+      "score": 4.5,
+      "count": 7224,
+      "source": "https://www.google.com/travel/hotels/entity/ChkIr-CS9ojOobAtGg0vZy8xMXQyZHp6bmM1EAE",
+      "provider": "Google Travel"
+    },
+    "jaulian": {
+      "score": 4.6,
+      "count": 899,
+      "source": "https://evendo.com/locations/pakistan/rawalpindi/attraction/jaulian-buddhist-stupa-monastery",
+      "provider": "Evendo"
+    },
+    "dharmarajika": {
+      "score": 4.5,
+      "count": 666,
+      "source": "https://www.google.com/travel/hotels/entity/ChkIr-CS9ojOobAtGg0vZy8xMXQyZHp6bmM1EAE",
+      "provider": "Google Travel"
+    },
+    "bhamala": {
+      "score": 4.7,
+      "count": 10,
+      "source": "https://evendo.com/locations/pakistan/gandhara/landmark/bhamala-stupa",
+      "provider": "Evendo"
+    },
+    "bari-imam": {
+      "score": 4.7,
+      "count": 4741,
+      "source": "https://www.google.com.ng/travel/hotels/entity/ChkIir_W97vuzORMGg0vZy8xMXYwbjM4djl6EAE?rp=OAHCAhwiGg0AALBBEhMIiMO9zvqBiwMVchCtBh0SLAbt&ts=CAEaIgoCGgASBhIUCgcI6g8QBhgZEgcI6g8QBhgVGAMyAhAAOAEqBAoAGgA",
+      "provider": "Google Travel"
+    },
+    "mankiala-stupa": {
+      "score": 4.4,
+      "count": 343,
+      "source": "https://evendo.com/locations/pakistan/gandhara/attraction/mankiala-stupa",
+      "provider": "Evendo"
+    },
+    "ayub-national-park": {
+      "score": 4.5,
+      "count": 26690,
+      "source": "https://evendo.com/locations/pakistan/rawalpindi/attraction/ayub-national-park",
+      "provider": "Evendo"
+    },
+    "pakistan-army-museum": {
+      "score": 4.7,
+      "count": 1898,
+      "source": "https://www.google.com.pk/travel/hotels/entity/ChoI3qCNq9fjjYHfARoNL2cvMTFzMnE0NHBmchAB?rp=OAE&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6g8QCxgQEgcI6g8QCxgRGAMyAhAAKgkKBToDVVNEGgA",
+      "provider": "Google Travel"
+    },
+    "liaquat-bagh": {
+      "score": 4.3,
+      "count": 11882,
+      "source": "https://evendo.com/locations/pakistan/rawalpindi/attraction/liaquat-bagh-park",
+      "provider": "Evendo"
+    }
+  }
+}

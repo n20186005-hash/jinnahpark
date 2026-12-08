@@ -1,11 +1,13 @@
 ---
-import type { getNearbyPlace } from '../data/nearby-places';
+import { nearbyRatingsChecked, type getNearbyPlace } from '../data/nearby-places';
 import type { GuidePage } from '../data/guide-pages';
 import BidiText from './BidiText.astro';
 
 interface Props { place: NonNullable<ReturnType<typeof getNearbyPlace>>; page: GuidePage }
 const { place, page } = Astro.props;
-const { editorial, planning, image, management, visitor } = place;
+const { editorial, planning, image, management, visitor, rating } = place;
+const checkedLabel = new Intl.DateTimeFormat('ur-PK', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(nearbyRatingsChecked));
 const [kind, locality, duration, advice] = planning;
 const address = visitor?.address ?? locality;
 const stay = place.slug === 'ayub-national-park'
@@ -88,6 +90,14 @@ const stay = place.slug === 'ayub-national-park'
       <h2 class="section-title">رات کا قیام</h2>
       <p class="mt-4"><BidiText text={stay} /></p>
       <h3 class="mt-5 font-black">سیاحوں کے جائزے</h3>
+      {rating && <>
+        <p class="mt-2"><bdi dir="ltr">{rating.score.toFixed(1)}/5</bdi> · <bdi dir="ltr">{rating.count.toLocaleString('en-PK')}</bdi> جائزے</p>
+        <p class="mt-2 text-sm">
+          گوگل کے جائزوں کا شائع شدہ خلاصہ ·
+          <a class="underline" href={rating.source}><bdi lang="en" dir="ltr">{rating.provider}</bdi></a>
+          · ملاحظہ <time datetime={nearbyRatingsChecked}>{checkedLabel}</time>
+        </p>
+      </>}
       <a class="mt-2 inline-block underline" href={place.map}>گوگل نقشے پر درجہ بندی اور تازہ جائزے</a>
     </article>
   </div>

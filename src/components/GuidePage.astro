@@ -39,7 +39,9 @@ const faqs = place ? [...page.faqs, [place.planning[4], place.planning[5]]] : pa
     {place && <div class="mt-5 flex flex-wrap gap-5 text-green-50">
       <span>{place.planning[0]} · {place.planning[2]}</span>
       {place.visitor?.hours && <span>{place.visitor.hours}</span>}
-      <a class="underline" href={place.map}>درجہ بندی اور جائزے</a>
+      <a class="underline" href={place.map}>
+        {place.rating ? <><bdi dir="ltr">{place.rating.score.toFixed(1)}/5</bdi> · <bdi dir="ltr">{place.rating.count.toLocaleString('en-PK')}</bdi> جائزے</> : 'درجہ بندی اور جائزے'}
+      </a>
     </div>}
     <div class="mt-8 flex flex-wrap gap-3">
       <a class="btn btn-primary" href={isTaxilaRoute ? taxilaRouteMap : place?.map ?? siteFacts.maps}>{isTaxilaRoute ? "تینوں مقامات کا راستہ" : "نقشے میں مقام"}</a>

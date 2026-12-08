@@ -1,0 +1,29 @@
+---
+import { getNearbyPlace } from '../data/nearby-places';
+import type { GuidePage } from '../data/guide-pages';
+
+interface Props { place: NonNullable<ReturnType<typeof getNearbyPlace>>; page: GuidePage }
+const { place, page } = Astro.props;
+---
+<section class="shell py-12" aria-labelledby="nearby-info">
+  <div class="grid gap-6 lg:grid-cols-2">
+    <article class="card p-6 prose-urdu">
+      <h2 id="nearby-info" class="section-title">سیاحتی معلومات</h2>
+      <dl class="mt-5 space-y-4">
+        <div><dt class="font-black">مقام</dt><dd>{place.visitor?.address ?? place.city}</dd></div>
+        {place.management && <div><dt class="font-black">انتظام</dt><dd><a class="underline" href={place.management[1]}>{place.management[0]}</a></dd></div>}
+        {place.visitor?.hours && <div><dt class="font-black">کھلنے کے اوقات</dt><dd>{place.visitor.hours}</dd></div>}
+        {place.visitor?.admission && <div><dt class="font-black">داخلہ</dt><dd>{place.visitor.admission}</dd></div>}
+        {place.visitor && <div><a class="underline" href={place.visitor.source}>اوقات اور داخلے کا سرکاری صفحہ</a></div>}
+        <div><dt class="font-black">آمدورفت</dt><dd>{place.access}</dd></div>
+        <div><dt class="font-black">تصویر کا مقام</dt><dd>{place.photo}</dd></div>
+        <div><dt class="font-black">سیاحوں کے جائزے</dt><dd><a class="underline" href={place.map}>گوگل نقشے پر درجہ بندی اور جائزے دیکھیں</a></dd></div>
+      </dl>
+      <a class="btn btn-primary mt-6" href={place.map}>مقام اور راستہ کھولیں</a>
+    </article>
+    {place.image && <figure>
+      <img class="max-h-[460px] w-full rounded-2xl object-cover" src={place.image.path} alt={page.heading} loading="lazy" decoding="async" />
+      <figcaption class="credit mt-3"><a href={place.image.source}>اصل تصویر اور عکاس</a></figcaption>
+    </figure>}
+  </div>
+</section>

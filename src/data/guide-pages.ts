@@ -1,3 +1,5 @@
+import { nearbyGuides } from "./nearby-places";
+
 export type SectionKey =
   | 'visit'
   | 'activities'
@@ -96,7 +98,7 @@ export const sections: SectionMeta[] = [
   {
     slug: 'nearby',
     title: 'قریب کے دوسرے مقامات',
-    description: 'Pakistan Army Museum، Ayub National Park اور Liaquat Bagh کو الگ دوروں کے طور پر سمجھیں۔',
+    description: 'راولپنڈی، اسلام آباد اور ٹیکسلا کے پارک، عجائب گھر اور تاریخی مقامات کی گائیڈز۔',
     eyebrow: 'قریب کے مقامات',
     intro: 'قریب کے یہ مقامات Jinnah Park کے ساتھ ایک ہی سفر میں شامل ہو سکتے ہیں، لیکن انہیں پارک کے اندر یا پیدل لازمی فاصلے پر موجود سہولت نہ سمجھیں۔ سفر کا وقت، ٹکٹ اور سیکیورٹی اصول الگ ہو سکتے ہیں۔'
   },
@@ -1975,6 +1977,8 @@ export const guidePages: GuidePage[] = [
     related: rel('visit/location-and-map', 'visit/from-islamabad', 'history/jinnah-park-timeline')
   }
 ];
+
+guidePages.push(...nearbyGuides);
 
 const sectionMap = new Map(sections.map(section => [section.slug, section]));
 const pageMap = new Map(guidePages.map(page => [`${page.section}/${page.slug}`, page]));

@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHub from '../../components/SectionHub.astro';
 import { sections, getPagesBySection, sectionHref, siteFacts, type SectionMeta } from '../../data/guide-pages';
 
+export const prerender = true;
+
 export function getStaticPaths() {
   return sections.map(section => ({
     params: { section: section.slug },

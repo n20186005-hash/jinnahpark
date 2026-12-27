@@ -1,6 +1,6 @@
 # Jinnah Park Rawalpindi visitor guide
 
-A single Urdu RTL site with an existing English visitor-question section. Astro SSR serves the guide, seven-day Open-Meteo forecast and legal/settings pages on https://jinnahpark.com/ through the Cloudflare Worker `jinnahpark`.
+A single Urdu RTL site with an existing English visitor-question section. Astro SSR serves the guide, a link to official Rawalpindi weather and legal/settings pages on https://jinnahpark.com/ through the Cloudflare Worker `jinnahpark`.
 
 ```sh
 CI=true corepack pnpm install --frozen-lockfile

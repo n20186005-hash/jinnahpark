@@ -6,8 +6,9 @@ interface Props {
   path?: string;
   image?: string;
   noindex?: boolean;
+  mapOnly?: boolean;
 }
-const { title, description, path = '/', image = '/images/jinnah-park-hero.jpg', noindex = false } = Astro.props;
+const { title, description, path = '/', image = '/images/jinnah-park-hero.jpg', noindex = false, mapOnly = false } = Astro.props;
 const absoluteUrl = Astro.site ? new URL(path, Astro.site).toString() : undefined;
 const absoluteImage = Astro.site ? new URL(image, Astro.site).toString() : undefined;
 ---
@@ -38,7 +39,9 @@ const absoluteImage = Astro.site ? new URL(image, Astro.site).toString() : undef
     <meta property="og:locale" content="ur_PK" />
     <meta name="twitter:image:alt" content="جناح پارک راولپنڈی، 2012 کی تاریخی تصویر" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline src="/analytics.js"></script>
+    {mapOnly && absoluteUrl && <link rel="alternate" hreflang="ur-PK" href={absoluteUrl} />}
+    {mapOnly && absoluteUrl && <link rel="alternate" hreflang="x-default" href={absoluteUrl} />}
+    {!mapOnly && <script is:inline src="/analytics.js"></script>}
     <script is:inline>
       if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname)) {
         window.addEventListener('load', () => {
